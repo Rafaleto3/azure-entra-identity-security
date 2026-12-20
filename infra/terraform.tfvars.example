@@ -5,6 +5,8 @@ suffix           = "change123"
 confirm_lab_only = false
 pilot_user_object_ids = ["00000000-0000-0000-0000-000000000001"]
 emergency_access_object_ids = ["00000000-0000-0000-0000-000000000002", "00000000-0000-0000-0000-000000000003"]
+# Required: exact OIDC repository component observed/confirmed for this repository.
+# GitHub new repositories may use owner@OWNER-ID/repo@REPO-ID.
 github_repository = "YOUR-OWNER/azure-entra-identity-security"
 enable_report_only_ca = false
 enable_entra_diagnostics = false

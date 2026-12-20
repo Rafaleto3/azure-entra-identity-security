@@ -43,3 +43,21 @@ run "reject_emergency_user" {
   }
   expect_failures = [azuread_group.pilot]
 }
+
+run "immutable_oidc_subject" {
+  command = plan
+  variables {
+    github_repository = "example-owner@123/example-repo@456"
+  }
+  assert {
+    condition     = azurerm_federated_identity_credential.github.subject == "repo:example-owner@123/example-repo@456:environment:identity-lab"
+    error_message = "The immutable repository component must be preserved exactly."
+  }
+}
+run "reject_wildcard_subject" {
+  command = plan
+  variables {
+    github_repository = "example-owner/*"
+  }
+  expect_failures = [var.github_repository]
+}

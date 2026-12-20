@@ -57,11 +57,11 @@ variable "emergency_access_object_ids" {
 }
 
 variable "github_repository" {
-  description = "Exact GitHub owner/repository for the identity lab"
+  description = "Exact GitHub OIDC repository component: owner@owner-id/repo@repo-id (immutable) or owner/repo (legacy)"
   type        = string
   validation {
-    condition     = can(regex("^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$", var.github_repository))
-    error_message = "Use owner/repository (not a URL)."
+    condition     = can(regex("^([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+|[A-Za-z0-9_.-]+@[0-9]+/[A-Za-z0-9_.-]+@[0-9]+)$", var.github_repository))
+    error_message = "Use exact owner@owner-id/repo@repo-id (immutable) or owner/repo (legacy), never a URL or wildcard."
   }
 }
 

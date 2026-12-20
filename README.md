@@ -1,9 +1,9 @@
 # Azure and Microsoft Entra Identity Security
 An authorized identity governance portfolio lab for IAM Engineer, Microsoft Entra Consultant, Cloud Security Engineer and SC-300 preparation.
 
-**Status:** source implementation; tenant and cloud activities are not executed. Conditional Access is opt-in and report-only; PIM and MFA registration are intentionally guided exercises, not tenant-wide automation.
+**Status:** source implementation; live preflight performed, deployment blocked pending standalone workforce test tenant and isolated lab subscription. No production directory policies or roles were changed. Conditional Access is opt-in and report-only; PIM and MFA registration are intentionally guided exercises, not tenant-wide automation.
 
-[Architecture](docs/ARCHITECTURE.md) | [Deployment](docs/DEPLOYMENT.md) | [Identity exercises](docs/LAB_EXERCISES.md) | [Evidence log](docs/EVIDENCE.md)
+[Live preflight](docs/LIVE_PREFLIGHT.md) | [Architecture](docs/ARCHITECTURE.md) | [Deployment](docs/DEPLOYMENT.md) | [Identity exercises](docs/LAB_EXERCISES.md) | [Evidence log](docs/EVIDENCE.md)
 
 ## What is implemented
 - Terraform-managed security group for dedicated non-admin pilot members; precondition excludes emergency accounts and deploying identity.

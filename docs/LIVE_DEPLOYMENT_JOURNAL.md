@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-20  
 **Scope:** Authorized personal portfolio lab; not a customer or production workload.  
-**Evidence status:** Live tenant isolation preflight completed; live deployment remains blocked pending a standalone test tenant and lab subscription. Configuration validation and five offline mocked security tests passed (see [current evidence](EVIDENCE.md)). Mock tests do not prove live identity outcomes.
+**Evidence status:** Live tenant isolation preflight completed; separate lab directory created successfully. Live deployment remains pending sign-in, governance/isolation verification, licensing and a lab-associated subscription. Configuration validation and five offline mocked security tests passed (see [current evidence](EVIDENCE.md)). Mock tests do not prove live identity outcomes.
 
 ## Shared preparation
 
@@ -27,6 +27,14 @@
 The existing Azure subscription is associated with the company's current Entra directory; the account list showed one enabled subscription in that directory. The portal showed only the existing directory; the user selected a standalone workforce test tenant rather than creating a governance relationship with the business directory. See [live preflight](LIVE_PREFLIGHT.md). No Conditional Access policy was enabled, no users or administrative roles were modified, and no production directory policy was changed. The live identity lab requires a verified, authorized non-production directory and an appropriate Azure subscription/licensing arrangement. The design uses report-only controls and explicit pilot user/emergency-access exclusion safeguards.
 
 **Lesson:** Treat the identity tenant and Azure resource-group scope as different security boundaries. A resource group isolates Azure resources but does not itself isolate tenant-wide directory policies. Mock tests demonstrate intent, not actual sign-in outcomes. PIM, Conditional Access logging and any premium-license features must be confirmed in the separate tenant before claiming live evidence.
+
+## Follow-up — new lab directory created (2026-12-20)
+
+After the initial isolation gate, the owner authorized reusing the existing Azure billing account while creating a separate workforce directory. The default tenant governance template had no role or application assignments; the creation review reported no governance policy template available. A new dedicated resource group was created for the tenant billing asset (not the business website resource group). Azure displayed **Tenant creation was successful**, and the new-directory link led to a tenant-specific Microsoft sign-in requiring Authenticator enrollment. The directory exists; successful sign-in, effective governance relationship/roles, licensing and Azure subscription association in the new directory have not yet been verified. The existing subscription was not transferred, and no business directory policies, users, roles or licenses were changed. Do not proceed with Terraform until its lab-only tenant and Azure subscription have been verified.
+
+P2 licensing research: Microsoft's U.S. list price is $10/user/month on an annually renewing subscription; a trial is advertised, subject to eligibility and offer terms. P1 is $7/user/month; P2 adds PIM and risk-based Conditional Access. No trial was activated and no purchase or annual commitment was made. See [Microsoft Entra pricing](https://www.microsoft.com/en-us/security/microsoft-entra-pricing). The owner must complete tenant sign-in and verify trial/license availability, licensed pilot users and budget before any premium tests.
+
+**Troubleshooting note:** The tenant wizard initially defaulted to an existing website resource group; the wizard was refreshed and the dedicated lab group was explicitly selected before submission. The new directory's sign-in requires separate MFA enrollment; this is a prerequisite, not a failed Terraform deployment.
 
 ## Interview discussion
 

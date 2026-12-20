@@ -1,0 +1,10 @@
+subscription_id  = "00000000-0000-0000-0000-000000000000"
+tenant_id        = "00000000-0000-0000-0000-000000000000"
+location         = "eastus"
+suffix           = "change123"
+confirm_lab_only = false
+pilot_user_object_ids = ["00000000-0000-0000-0000-000000000001"]
+emergency_access_object_ids = ["00000000-0000-0000-0000-000000000002", "00000000-0000-0000-0000-000000000003"]
+github_repository = "YOUR-OWNER/azure-entra-identity-security"
+enable_report_only_ca = false
+enable_entra_diagnostics = false

@@ -1,0 +1,28 @@
+name: Federated read-only identity proof
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: identity-lab
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AZURE_RG: ${{ vars.AZURE_RG }}
+    steps:
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Verify authorized lab access (read only)
+        run: |
+          set -euo pipefail
+          [[ "$AZURE_RG" == rg-azidentity-* ]]
+          az group show -n "$AZURE_RG" --query '{name:name,location:location}' -o json
+          az resource list -g "$AZURE_RG" --query '[].type' -o tsv
+          echo "Read-only workload identity authentication succeeded. No access token printed."

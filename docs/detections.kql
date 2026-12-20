@@ -1,0 +1,28 @@
+// Execute each query separately. Scope to dedicated lab tenant and your own test time window.
+// Failed sign-ins by app: inspect, do not assume failures are attacks.
+SigninLogs
+| where TimeGenerated > ago(24h) and tostring(ResultType) != "0"
+| summarize Failures=count() by AppDisplayName, bin(TimeGenerated, 1h)
+| order by Failures desc
+
+// Conditional Access report-only policy outcomes.
+SigninLogs
+| where TimeGenerated > ago(24h)
+| mv-expand Policy = ConditionalAccessPolicies
+| extend PolicyName=tostring(Policy.displayName), Outcome=tostring(Policy.result)
+| where PolicyName startswith "LAB-ReportOnly-MFA-"
+| summarize Events=count() by PolicyName, Outcome, bin(TimeGenerated, 1h)
+| order by TimeGenerated desc
+
+// Directory audit activity involving role activation / role assignments.
+AuditLogs
+| where TimeGenerated > ago(24h)
+| where OperationName has_any ("role", "eligible", "activation")
+| summarize Events=count() by OperationName, Result, bin(TimeGenerated, 1h)
+| order by TimeGenerated desc
+
+// Workload identities (dedicated tenant); table existence depends on available logs.
+AADManagedIdentitySignInLogs
+| where TimeGenerated > ago(24h)
+| summarize Events=count() by ServicePrincipalName, ResultType
+| order by Events desc

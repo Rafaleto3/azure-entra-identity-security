@@ -18,3 +18,12 @@ Do not commit tokens, subscription/tenant IDs, user object IDs, account names, r
 | Cleanup | | Lab resources removed | Pending | |
 
 Add sanitized screenshots and short commands, record problems honestly, and include your troubleshooting decisions.
+
+## Additional live preflight evidence — 2026-12-20
+
+| Test | Expected | Actual | Status |
+|---|---|---|---|
+| Directory visibility | New lab appears alongside production tenant | Original portal refresh showed both directories and distinct lab switch option | PASS |
+| Lab administrator MFA enrollment | Complete tenant-specific enrollment | My Sign-ins showed BadRequest; registration-method API returned 401. Cause not yet confirmed | BLOCKED |
+
+No production MFA settings changed. See the deployment journal for the next troubleshooting step.

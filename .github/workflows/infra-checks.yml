@@ -21,3 +21,5 @@ jobs:
       - run: terraform init -backend=false
       - run: terraform validate
       - run: terraform fmt -check -recursive
+      - name: Mocked security tests (no Azure credentials)
+        run: terraform test -no-color

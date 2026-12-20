@@ -7,7 +7,8 @@ Do not commit tokens, subscription/tenant IDs, user object IDs, account names, r
 | Test | Date | Expected behavior | Actual result | Redacted artifact |
 |---|---|---|---|---|
 | Tenant isolation preflight | 2026-12-20 | Identify an isolated standalone workforce test tenant | BLOCKED — business directory is the only accessible tenant; standalone tenant selected; no changes made | Live Azure portal inspection |
-| Terraform validate | | Pass | Not run in Azure | |
+| Terraform validate and fmt | 2026-12-20 | Pass | PASS — GitHub Actions; not an authenticated Azure plan | [CI run 8](https://github.com/Rafaleto3/azure-entra-identity-security/actions/runs/50631385559) |
+| Offline mocked security assertions | 2026-12-20 | Pass, no real resources | PASS — 5 passed, 0 failed: defaults, report-only, emergency exclusion, immutable OIDC and wildcard rejection | [CI run 8](https://github.com/Rafaleto3/azure-entra-identity-security/actions/runs/50631385559) |
 | Terraform plan | | Reviewed, only lab resources | Pending | |
 | Deployment | | Successful | Pending | |
 | Security checks | | As documented | Pending | |

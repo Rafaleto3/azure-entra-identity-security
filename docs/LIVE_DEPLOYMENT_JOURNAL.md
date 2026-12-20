@@ -45,3 +45,9 @@ Walk through the pilot group, report-only MFA policy, emergency-account exclusio
 - Test-tenant and licensing readiness; synthetic pilot and emergency-access accounts, with personal data excluded from the journal.
 - Report-only CA policy and simulated sign-in outcomes, workload identity OIDC access proof, PIM exercise if licensed, sanitized test logs/detection findings.
 - Explicit confirmation that no production tenant policies changed.
+
+## Follow-up: MFA registration redirect failure (2026-12-20)
+
+- **Observed:** Microsoft My Sign-ins displayed `BadRequest` during required initial MFA registration. The registration policy and available-methods requests returned HTTP 401. The page suggested timeout or another issue; underlying cause remains unconfirmed.
+- **Isolation check:** After refreshing the original Azure session's Directories + subscriptions page, both the existing business directory and the new lab directory appeared. Tenant creation is confirmed independently of the failed registration. No production authentication settings were changed; no license was purchased.
+- **Next:** Use the confirmed lab-directory switch for a fresh authenticated session and complete tenant-specific MFA registration. If the same issue persists, capture the correlation ID and timestamp privately and open a Microsoft support request. Microsoft documents tenant-specific security info registration at [combined registration](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-registration-mfa-sspr-combined). Do not disable MFA or change business tenant policies to work around enrollment. Live deployment remains blocked pending sign-in; no recovery or premium features are claimed as tested.

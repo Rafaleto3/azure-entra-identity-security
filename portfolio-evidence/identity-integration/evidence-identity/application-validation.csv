@@ -1,0 +1,4 @@
+"Application","Protocol","Owner","AssignedGroup","Provisioning","Result","Findings"
+"HR portal","SAML","HR","HR-Users","SCIM","PASS",""
+"Expense portal","OIDC","Finance","Finance-Users","Manual review","PASS",""
+"Legacy inventory","SAML","Operations","All-Employees","Manual review","HOLD","MFA missing; CA assignment missing; test sign-in failed; certificate renewal due; overbroad access group"
